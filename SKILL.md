@@ -1,6 +1,6 @@
 ---
 name: yx-workflow
-description: Use when working with Yanxin's reusable Codex workflows, including agent work tracking, Obsidian work notes, weekly reports, development guidelines, Chinese writing, and personal automation routines.
+description: Use when working with Yanxin's reusable Codex workflows, including agent work tracking, Obsidian work notes, weekly reports, design/change review, development guidelines, Chinese writing, and personal automation routines.
 ---
 
 # yx-workflow
@@ -31,7 +31,7 @@ Choose the closest matching sub-skill:
 - summarizing staged changes into a commit message or aligning with a repository's commit history -> `skills/conventional-commit-zh/`
 - inspecting, planning, or applying a Linux developer terminal bootstrap for local or SSH hosts -> `skills/dev-machine-bootstrap/`
 - classifying reusable dotfiles or preparing safe zsh, tmux, git, pixi, and alias setup -> `skills/dev-machine-bootstrap/`
-- implementing, reviewing, refactoring, or naming code that should follow Xin's reusable development standards, including Boolean naming -> `skills/development-guidelines/`
+- designing or reviewing complex engineering changes, preserving approved decisions across repositories, or implementing/refactoring/naming code under Xin's development standards -> `skills/development-guidelines/`
 - implementing non-trivial backend, C++, data pipeline, stateful, storage, cache, hot-path, or multi-step code where semantic modeling, planning, low-copy data reuse, efficient data structures, ownership, and existing component reuse matter -> `skills/efficient-semantic-implementation/`
 - implementing an already designed coding task with subagents, isolated worktrees, review gates, merge, verification, and cleanup -> `skills/orchestrated-worktree-implementation/`
 - implementing or reviewing trading-system behavior involving trade dates, offline replay, backtests, online market data, or date configuration -> `skills/trade-dev/`

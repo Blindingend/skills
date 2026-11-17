@@ -7,6 +7,10 @@ description: Orchestrate implementation of an already designed coding task using
 
 Use this skill to turn a prepared design, plan, or checklist into code with controlled parallelism. The main agent owns planning, dispatch, review, verification, merge, and cleanup. Subagents own scoped implementation in isolated worktrees.
 
+## Design baseline
+
+Before dispatching complex work, read [the shared design/review workflow](../development-guidelines/references/design-review-workflow.md). Include the approved design version, relevant decisions, authorized changes and unresolved differences in every task. Review the actual implementation against that baseline, separately from code correctness and performance. This skill does not expand user authorization for delegation, pushing, merging, deployment or cleanup.
+
 ## Core Rules
 
 - Keep changes as small as possible while satisfying the plan.
@@ -29,12 +33,12 @@ Use this skill to turn a prepared design, plan, or checklist into code with cont
    - exact task scope and files likely involved
    - branch/worktree path
    - required tests/build commands
-   - commit and push requirement
+   - commit requirement and any authorized push/review gate
    - instruction to avoid unrelated refactors and over-design
 6. Track each subagent branch to completion. A completed subagent must provide:
    - branch name and worktree path
    - commit hash
-   - pushed remote branch
+   - pushed remote branch if authorized, otherwise the local reviewable commit
    - summary of changes
    - commands run and results
    - known risks or skipped checks
@@ -45,11 +49,11 @@ Use this skill to turn a prepared design, plan, or checklist into code with cont
 
 ## Worktree And Branch Discipline
 
-- Use branch names that make ownership clear, such as `codex/<topic>-<task>`.
+- Use branch names that make ownership clear, such as `yx/<topic>-<task>`.
 - Put task worktrees under the repository's existing worktree location when one exists, commonly `.worktrees/<task>`.
 - Check for dirty files before creating, merging, or deleting worktrees.
 - Never delete a worktree or branch with unmerged or unexplained changes.
-- Push subagent branches before review so the main agent can inspect the exact branch state.
+- Review the exact local or remote commit. Push only within existing user authorization, respecting any review-before-push gate.
 
 ## Dispatch Contract
 
@@ -60,7 +64,7 @@ Implement Task <N> from <plan path> in worktree <absolute path> on branch <branc
 Scope: <specific behavior and files>.
 Do not touch unrelated files or broaden the design.
 Run: <focused tests/build commands>.
-Commit your changes with a clear message and push the branch.
+Commit your changes with a clear message. Push only if already authorized and after any required review.
 Report commit hash, test output summary, risks, and any skipped checks.
 ```
 
@@ -92,7 +96,7 @@ If review fails, write concrete review criteria and send the branch back for ano
 
 ## Cleanup
 
-After merged work is verified:
+After merged work is verified and cleanup is authorized under the project rules:
 
 - Remove task worktrees that are clean and no longer needed.
 - Delete merged local task branches.

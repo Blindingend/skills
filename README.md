@@ -33,7 +33,8 @@
 │   │   ├── agents/
 │   │   │   └── openai.yaml
 │   │   └── references/
-│   │       └── boolean-naming.md
+│   │       ├── boolean-naming.md
+│   │       └── design-review-workflow.md
 │   ├── efficient-semantic-implementation/
 │   │   └── SKILL.md
 │   ├── orchestrated-worktree-implementation/
@@ -145,6 +146,7 @@ skills/dev-machine-bootstrap/scripts/apply_bootstrap.sh --mode user --dry-run lo
 
 - 作为可持续扩展的通用开发规范 skill set。
 - 主 `SKILL.md` 负责规范选择和应用流程，具体主题拆到 `references/`，避免每条规则各建一个 skill。
+- 复杂设计与跨仓变更遵循 `references/design-review-workflow.md`：区分已确认设计、拟议变更与实际实现，优先 HTML Review，先接通最小完整链路，分别检查设计符合性、代码正确性和性能。简单修复保持简洁，已有授权不重复询问。
 - 当前包含布尔变量命名规范：按状态、包含关系、能力和意图区分 `is`、`has`、`can`、`should`，并避免模糊命名和双重否定。
 - 后续新增规范时，增加对应的 reference 并更新目录，不复制已有规则。
 
@@ -201,6 +203,14 @@ readlink -f /mnt/c/Users/xin.yan/.codex/skills/yx-workflow
 ```
 
 新增或调整 skill 后，通常需要重启 Codex 才能让新的 skill 元数据在后续会话中加载。
+
+## 跨项目应用
+
+通用规范在此仓库维护；已安装的 skill 链接指向同一份源文件。`assets/global-workflow-AGENTS.md` 是 Codex 全局 AGENTS 的简短入口片段，包含稳定标记，更新时只合并该区块并保留用户其他偏好。详细规则继续由共享 skill 维护，不复制到每个项目。
+
+在实际 `CODEX_HOME` 下更新 `AGENTS.md`（缺省为 `~/.codex/AGENTS.md`），让该 profile 下的各项目继承入口。检查 `AGENTS.override.md`，避免全局入口被临时覆盖；已有会话若未加载更新，重新启动会话。个人 skill 使用当前 Codex 可发现的安装目录；官方文档说明 `~/.agents/skills` 支持用户级技能及软链接，已有可用安装保留，避免再新增同名副本。
+
+更新后应从不属于原项目的目录核实全局指导和 skill 可发现性，再用真实场景检查复杂设计、设计差异、简单修复与中文表达。结构验证只证明文件格式/布局，不等于行为已经验证。其他机器或不同 profile 需要分别部署，不因为本机更新就声称已经同步。
 
 ## 开发约定
 

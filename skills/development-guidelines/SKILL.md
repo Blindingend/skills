@@ -1,6 +1,6 @@
 ---
 name: development-guidelines
-description: Apply Xin's reusable software development conventions while implementing, reviewing, refactoring, or naming code. Use when code should follow personal development standards, including Boolean naming, or when adding and applying new guideline topics from this extensible development skill set.
+description: Apply Xin's development conventions when designing, implementing or reviewing complex engineering changes, maintaining approved design decisions across repositories, or naming and refactoring code. Includes design/change review, HTML explanations and Boolean naming; keep simple fixes lightweight.
 ---
 
 # Development Guidelines
@@ -20,6 +20,7 @@ If a personal guideline conflicts with an explicit user requirement or an establ
 
 ## Reference catalog
 
+- Complex design, cross-repository interfaces, significant changes, handoff or review against an approved design: read [references/design-review-workflow.md](references/design-review-workflow.md).
 - Boolean variables, fields, parameters, predicates, and functions: read [references/boolean-naming.md](references/boolean-naming.md).
 
 ## Extend the skill set

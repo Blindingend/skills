@@ -21,6 +21,8 @@ Write direct, modern Chinese with high information density. Preserve facts, cons
 - Do not use em dashes, literary Chinese, label-heavy prose, or jargon added only to sound professional.
 - Do not end every response with a generic offer to continue.
 
+For Chinese engineering terminology and concrete before/after examples, apply [write-chinese](../write-chinese/SKILL.md). Keep those vocabulary rules there rather than maintaining a second list here.
+
 ## Match the situation
 
 ### Chat

@@ -9,6 +9,10 @@ Use this skill before substantial implementation work, especially when code touc
 
 The goal is to avoid code that is locally workable but globally awkward: wrong abstractions, unclear ownership, unnecessary data copies, inefficient containers, hidden policies, duplicated project logic, or implementations that follow an old plan without re-checking reality.
 
+## Approved design and change review
+
+For complex design, shared interfaces, significant rewiring or review against a chosen architecture, read [the shared design/review workflow](../development-guidelines/references/design-review-workflow.md). Apply its version, HTML explanation and design-fit checks alongside the semantic and performance guidance below. Simple bounded fixes remain lightweight.
+
 ## Core Principle
 
 Implement from this sequence:
@@ -50,7 +54,7 @@ Ask:
 - Will this local change create inconsistency upstream or downstream?
 - What focused validation should run after this step?
 
-If a subtask invalidates a plan assumption, update the plan before continuing.
+If a subtask invalidates a plan assumption, compare it with the approved decisions and existing authorization. Record a proposal separately from the approved baseline; resolve consequential differences under the shared workflow instead of silently replacing the plan.
 
 ## Trace The Whole Flow Before Local Fixes
 
